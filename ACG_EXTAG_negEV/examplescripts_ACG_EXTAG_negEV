@@ -1,0 +1,116 @@
+load "ACG_EXTAG_negEV.acgo";
+list;
+
+(*SECTION 5*)
+
+(*\ref{exmpl:evasmiles} Example 5.1.: Eva smiles*)
+realize lexicons = LeX_eTAGtoNS < "Closure (d_smiles I_s I_vp d_Eva): T "   ;
+realize lexicons = LeX_ENTAGtoNS, TAGEN_to_derived < "Closure (B_smiles_NEG I_s I_VPaneg I_vp B_Eva): T "   ;
+
+
+
+(*\ref{exmpl:itisnotthecasenegevasmiles} Example 5.2.: It is not the case that Eva smiles.*)
+realize lexicons = LeX_eTAGtoNS <  "Closure (d_smiles d_itisnotthecase I_vp d_Eva): T "   ;
+realize lexicons = LeX_ENTAGtoNS, TAGEN_to_derived <  "Closure (B_smiles_NEG B_itisnotthecase I_VPaneg I_vp B_Eva): T "   ;
+
+
+(*\ref{exmpl:negevasmiles} Example 5.3.: Eva doesn’t smile.*)
+realize lexicons = LeX_eTAGtoNS < "Closure (d_smiles I_s d_doesnot d_Eva): T "   ;
+realize lexicons = LeX_ENTAGtoNS, TAGEN_to_derived < "Closure (B_smiles_NEG I_s B_doesnotNeg I_vp B_Eva): T "   ; 
+
+
+
+(*\ref{exmpl:itisnothecaseawomandoesnotsmile} Example 5.4.: It is not the case that a woman smiles.*) 
+realize lexicons = LeX_eTAGtoNS < "Closure (d_smiles d_itisnotthecase I_vp (d_woman d_a)): T "   ;
+realize lexicons = LeX_ENTAGtoNS, TAGEN_to_derived < "Closure (B_smiles_NEG B_itisnotthecase I_VPaneg I_vp (B_woman B_a)): T "   ;
+
+
+
+
+(*\ref{exmpl:negawomandoesnotsmile} Example 5.5.: A woman doesn’t smile.*) 
+realize lexicons = LeX_eTAGtoNS < "Closure (d_smiles I_s d_doesnot (d_woman d_a)): T "   ;
+realize lexicons = LeX_ENTAGtoNS, TAGEN_to_derived < "Closure (B_smiles_NEG I_s B_doesnotNeg I_vp (B_woman B_a)): T "   ;
+
+
+
+(*\ref{evawantstosmile} Example 5.6.: Eva wants to smile.*) 
+realize lexicons = LeX_eTAGtoNS < "Closure (d_tosmile2 I_s I_vp (d_wants_inf I_s I_vp d_Eva)):T"   ;
+realize lexicons = LeX_ENTAGtoNS, TAGEN_to_derived < "Closure (B_tosmile2 I_s I_vp (B_wants_inf_NEG I_s I_VPaneg I_vp B_Eva)):T"   ;
+
+
+(*\ref{evadoesnotwanttosmile} Example 5.7.: Eva doesn’t want to smile.*) 
+realize lexicons = LeX_eTAGtoNS < "Closure (d_tosmile2 I_s I_vp (d_wants_inf I_s d_doesnot d_Eva)):T" ;
+realize lexicons = LeX_ENTAGtoNS, TAGEN_to_derived < "Closure (B_tosmile2 I_s I_vp (B_wants_inf_NEG I_s B_doesnotNeg I_vp B_Eva)):T"   ;
+
+
+(*\ref{eva-wants-to-NOT-smile} Example 5.8.: Eva wants to not smile.*) 
+realize lexicons = LeX_eTAGtoNS < "Closure (d_tosmile2 I_s d_not (d_wants_inf I_s I_vp d_Eva)): T " ;
+realize lexicons = LeX_ENTAGtoNS, TAGEN_to_derived < "Closure (B_tosmile2 I_s B_not (B_wants_inf_NEG I_s I_VPaneg I_vp B_Eva)): T " ;
+
+
+(*\ref{Eve-claims-Adam-wants-to-smile}*)
+realize lexicons = LeX_eTAGtoNS < "Closure (d_tosmile2 I_s I_vp (d_wants_inf (d_claims_nif I_s I_vp d_Eva) I_vp d_Adam) ) :T"   ;
+realize lexicons = LeX_ENTAGtoNS, TAGEN_to_derived < "Closure (B_tosmile2 I_s I_vp (B_wants_inf_NEG (B_claims_nif_NEG I_s I_VPaneg I_vp B_Eva) I_VPaneg I_vp B_Adam) ) :T"   ;
+
+
+
+(*\ref{ex:EvaClaimAdamDoesnotwanttosmile} Example 5.11.: Eva claims Adam does not want to smile.*)
+realize lexicons = LeX_eTAGtoNS < "Closure (d_tosmile2 I_s I_vp (d_wants_inf (d_claims_nif I_s I_vp d_Eva) d_doesnot d_Adam) ) :T"   ;
+realize lexicons = LeX_ENTAGtoNS, TAGEN_to_derived < "Closure (B_tosmile2 I_s I_vp (B_wants_inf_NEG (B_claims_nif_NEG I_s I_VPaneg I_vp B_Eva) B_doesnotNeg I_vp B_Adam) ) :T"   ;
+
+
+(*\ref{ex:EvadoesnotclaimAdamwantstosmile} Example 5.12.: Eva does not claim Adam wants to smile.*)
+realize lexicons = LeX_eTAGtoNS < "Closure (d_tosmile2 I_s I_vp (d_wants_inf (d_claims_nif I_s d_doesnot d_Eva) I_vp d_Adam) ) :T"   ;
+realize lexicons = LeX_ENTAGtoNS, TAGEN_to_derived < "Closure (B_tosmile2 I_s I_vp (B_wants_inf_NEG (B_claims_nif_NEG I_s B_doesnotNeg I_vp B_Eva) I_VPaneg I_vp B_Adam) ) :T"   ;
+
+
+(*\ref{every-boy-wants0-to-smile} Example 5.13.: Every boy wants to smile.*)
+realize lexicons = LeX_eTAGtoNS < "Closure (d_tosmile2 I_s I_vp (d_wants_inf I_s I_vp (d_boy d_every))):T"   ;
+realize lexicons = LeX_ENTAGtoNS, TAGEN_to_derived < "Closure (B_tosmile2 I_s I_vp (B_wants_inf_NEG I_s I_VPaneg I_vp (B_boy B_every))):T"   ;
+
+(*\ref{every-boy-wants0-to-smile-Ber} Example 5.13'.: Every boy wants to smile.*)
+realize lexicons = LeX_eTAGtoNS < "Closure (d_tosmile2 I_s I_vp (d_wants_inf I_s I_vp (d_boy d_everyBer))):T"   ;
+realize lexicons = LeX_ENTAGtoNS, TAGEN_to_derived < "Closure (B_tosmile2 I_s I_vp (B_wants_inf_NEG I_s I_VPaneg I_vp (B_boy B_everyBer))):T"   ;
+
+
+(*\ref{ex-Every-boy-doesnt-want-to-smile} Example 5.15.: Every boy doesn’t want to smile.*)
+realize lexicons = LeX_eTAGtoNS < "Closure (d_tosmile2 I_s I_vp (d_wants_inf I_s d_doesnot (d_boy d_everyBer))):T"   ;
+realize lexicons = LeX_ENTAGtoNS, TAGEN_to_derived < "Closure (B_tosmile2 I_s I_vp (B_wants_inf_NEG I_s B_doesnotNeg I_vp (B_boy B_everyBer))):T"   ;
+
+
+
+
+(*SECTION 6*)
+
+(*\ref{Every-woman-claim-every-boy-doesn't-want-to-smile} Example 6.1.: Every woman claims every boy doesn’t want to smile.*)
+realize lexicons = LeX_eTAGtoNS < "Closure (d_tosmile2 I_s I_vp (d_wants_inf (d_claims_nif I_s I_vp (d_woman d_everyBer)) d_doesnot (d_boy d_everyBer)) ) :T"  ;
+realize lexicons = LeX_ENTAGtoNS, TAGEN_to_derived < "Closure (B_tosmile2 I_s I_vp (B_wants_inf_NEG (B_claims_nif_NEG I_s I_VPaneg I_vp (B_woman B_everyBer)) B_doesnotNeg I_vp (B_boy B_everyBer)) ) :T"   ;
+
+
+(*\ref{ex:aboydoesnotsmile} Example 6.2.: A boy doesn’t smile.*)
+realize lexicons = LeX_eTAGtoNS < "Closure (d_smiles I_s d_doesnot (d_boy d_a)):T"   ;
+realize lexicons = LeX_ENTAGtoNS, TAGEN_to_derived < "Closure (B_smiles_NEG I_s B_doesnotNeg I_vp (B_boy B_a)):T"   ;
+
+
+(*\ref{ex:aboydoeswantnotsmile} Example 6.3.: A boy doesn’t want to smile.*)
+realize lexicons = LeX_eTAGtoNS < "Closure (d_tosmile2 I_s I_vp (d_wants_inf I_s d_doesnot (d_boy d_a))):T"   ;
+realize lexicons = LeX_ENTAGtoNS, TAGEN_to_derived < "Closure (B_tosmile2 I_s I_vp (B_wants_inf_NEG I_s B_doesnotNeg I_vp (B_boy B_a))):T"   ;
+
+
+
+(*\ref{Every-woman-doesn't-claim-every-boy-doesn't-want-to-smile} Example A.3.: Every woman doesn’t claim every boy doesn’t want to smile.*)
+realize lexicons = LeX_eTAGtoNS < "Closure (d_tosmile2 I_s I_vp (d_wants_inf (d_claims_nif I_s d_doesnot (d_woman d_everyBer)) d_doesnot (d_boy d_every)) ) :T"   ;
+realize lexicons = LeX_ENTAGtoNS, TAGEN_to_derived < "Closure (B_tosmile2 I_s I_vp (B_wants_inf_NEG (B_claims_nif_NEG I_s B_doesnotNeg I_vp (B_woman B_everyBer)) B_doesnotNeg I_vp (B_boy B_every)) ) :T"   ;
+
+
+(*\ref{awoman-claims-a-boy-doesn't-want-to-smile} Example A.4.: A woman claims a boy doesn’t want to smile. *)
+realize lexicons = LeX_eTAGtoNS < "Closure (d_tosmile2 I_s I_vp (d_wants_inf (d_claims_nif I_s I_vp (d_woman d_a)) d_doesnot (d_boy d_a)) ) :T"   ;
+realize lexicons = LeX_ENTAGtoNS, TAGEN_to_derived < "Closure (B_tosmile2 I_s I_vp (B_wants_inf_NEG (B_claims_nif_NEG I_s I_VPaneg I_vp (B_woman B_a)) B_doesnotNeg I_vp (B_boy B_a)) ) :T"   ;
+
+
+
+(*\ref{eva-claims-every-boy-doesn't-want-to-smile} Example A.5.: Eva claims a boy doesn’t want to smile.*)
+realize lexicons = LeX_eTAGtoNS < "Closure (d_tosmile2 I_s I_vp (d_wants_inf (d_claims_nif I_s I_vp d_Eva) d_doesnot (d_boy d_a)) ): T"   ;
+realize lexicons = LeX_ENTAGtoNS, TAGEN_to_derived < "Closure (B_tosmile2 I_s I_vp (B_wants_inf_NEG (B_claims_nif_NEG I_s I_VPaneg I_vp B_Eva) B_doesnotNeg I_vp  (B_boy B_a)) ): T"   ;
+
+

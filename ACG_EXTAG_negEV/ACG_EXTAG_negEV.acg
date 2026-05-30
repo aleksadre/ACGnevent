@@ -1,0 +1,823 @@
+signature TAG_EN =
+
+ VPaneg, N, NP, Na, Sa, VPa, S, T, Sa': type;
+
+  
+    B_Adam, B_Eva : NP;
+
+    B_a : Na; 
+
+    B_every : Na;
+
+    B_everyBer : Na;
+
+
+    B_boy, B_woman, B_man : Na -> NP;
+
+    B_smart : Na->Na;
+
+
+
+    B_doesnot : VPa;
+
+    B_not : VPa;
+
+    B_itisnotthecase : Sa;
+
+
+    B_doesnotNeg: VPaneg;
+
+
+
+    
+    I_vp : VPa;
+
+    I_s : Sa;
+
+    I_VPaneg: VPaneg;
+  
+
+    B_tosmile : Sa' -> S;
+    B_tosmile2 : Sa -> VPa -> Sa'-> S;
+    B_tosmile3 : Sa -> VPa -> Sa'-> S;
+
+
+    B_really : VPa -> VPa;
+
+    B_certainly : Sa -> Sa;
+
+
+
+    B_smiles_NEG : Sa -> VPaneg -> VPa -> NP -> S;
+
+
+    B_seems_inf_NEG : Sa -> VPaneg -> VPa -> NP -> Sa';
+
+    B_wants_inf_NEG : Sa -> VPaneg -> VPa -> NP -> Sa';
+
+    B_claims_nif_NEG : Sa -> VPaneg -> VPa -> NP -> Sa;
+    B_claims_inf_NEG : Sa -> VPaneg -> VPa -> NP -> Sa';
+
+    B_loves_NEG :  Sa ->  VPaneg -> VPa -> NP -> NP -> S;
+
+
+    Closure : S -> T;
+
+
+
+end
+
+signature TAG_E =
+
+ N, NP, Na, Sa, VPa, S, T, Sa' : type;
+
+
+
+  
+    d_Adam, d_Eva : NP;
+
+    d_a : Na; 
+
+    d_every, d_everyBer : Na;
+
+    d_boy, d_woman, d_man : Na -> NP;
+
+    d_smart : Na->Na;
+
+
+
+    d_doesnot : VPa;
+
+    d_doesnot' : VPa -> VPa;
+
+    d_not : VPa;
+
+    d_itisnotthecase : Sa;
+
+    
+    I_vp : VPa;
+
+    I_s : Sa;
+
+  
+    d_really : VPa -> VPa;
+
+    d_certainly : Sa -> Sa;
+
+
+    d_tosmile : Sa'-> S;
+    d_tosmile2 : Sa -> VPa -> Sa'-> S;
+    d_tosmile3 : Sa -> VPa -> Sa'-> S;
+
+
+    d_smiles : Sa -> VPa -> NP -> S;
+
+    d_loves :  Sa -> VPa -> NP -> NP -> S;
+
+    d_claims_nif : Sa -> VPa -> NP -> Sa; 
+    d_claims_inf : Sa -> VPa -> NP -> Sa';
+
+
+    d_seems_inf : Sa -> VPa -> NP -> Sa';
+
+    d_wants_inf : Sa -> VPa -> NP -> Sa';
+
+
+
+    Closure : S -> T;
+
+
+
+end
+
+
+lexicon TAG_EN_to_E (TAG_EN): TAG_E=
+
+ T      := T;
+ S      := S;
+ NP     := NP;
+ Sa     := Sa;
+ VPa    := VPa;
+ VPaneg := VPa -> VPa;
+
+ N      := N;
+ Na     := Na;
+ Sa'    := Sa';
+
+Closure := Closure;
+
+B_Adam  := d_Adam;
+B_Eva   := d_Eva;
+
+B_a     := d_a; 
+
+B_every := d_every;
+
+B_everyBer := d_everyBer;
+
+
+B_boy   := d_boy;
+B_woman := d_woman;
+B_man   := d_man;
+
+B_smart := d_smart;
+
+
+Closure := Closure;
+
+
+B_itisnotthecase := d_itisnotthecase;
+B_doesnot := d_doesnot;
+B_not := d_not;
+
+
+B_doesnotNeg := d_doesnot';
+
+    
+I_vp := I_vp;
+
+I_s := I_s;
+
+I_VPaneg :=  lambda x. x ;
+
+
+B_really := d_really;
+
+B_certainly := d_certainly;
+
+B_tosmile  := d_tosmile;
+B_tosmile2 := d_tosmile2;
+B_tosmile3 := d_tosmile3;
+
+B_smiles_NEG := lambda as. lambda avneg. lambda av. lambda subj. d_smiles as (avneg av) subj; 
+
+B_claims_nif_NEG :=  lambda as. lambda avneg. lambda av. lambda subj. d_claims_nif as (avneg av) subj; 
+B_claims_inf_NEG :=  lambda as. lambda avneg. lambda av. lambda subj. d_claims_inf as (avneg av) subj; 
+
+
+B_seems_inf_NEG := lambda as. lambda avneg. lambda av. lambda subj. d_seems_inf as (avneg av) subj; 
+B_wants_inf_NEG := lambda as. lambda avneg. lambda av. lambda subj. d_seems_inf as (avneg av) subj; 
+
+
+B_wants_inf_NEG := lambda as. lambda avneg. lambda av. lambda subj. d_wants_inf as (avneg av) subj;  
+
+B_loves_NEG := lambda as. lambda avneg. lambda av. lambda subj. lambda obj. d_loves as (avneg av) subj obj; 
+
+end
+
+
+
+
+
+
+
+signature negevhol=
+
+    v, e, t : type;
+    omega = (v => t) : type;
+
+
+    infix & : t -> t -> t;  
+    
+    infix > : t -> t -> t;
+
+    infix @: v=> omega ->t;
+
+    infix % : v -> v -> t;  
+
+
+
+    prefix - : t -> t;
+
+    binder All : (e=>t) -> t;
+    binder Ex : (e=>t) -> t;
+    binder Ex_unique : (e=>t) => t;
+
+
+
+
+    binder Exev : omega -> t;
+    binder Allev : omega -> t;
+
+
+    
+
+
+    NegEv : omega -> omega;
+    Actual: omega;
+
+    
+    adam, eva : e;
+
+    cat,boy,woman,man : e => t;
+
+    smart, kind : e=>t;
+   
+
+    binder Ex_v : omega -> t;
+
+    arg0, arg1, arg2 : v => e => t;
+    Arg1, Arg2, Arg3 : v => v => t;
+
+    ag, th: v => e => t;
+    th_claual : v => v => t;
+
+ 
+    negev_qnp = ((e => omega) -> omega) : type;
+    Vadv_type = ((e => omega) -> (e => omega)): type;
+    sAdv_type = omega -> omega : type;
+
+
+    negev_noun = lambda noun. lambda D. D noun : (e=>t) -> ((e=>t) -> negev_qnp) -> negev_qnp;
+
+    intransit_vb = lambda verb. lambda advS. lambda advV. lambda subj. advS ( subj ( advV (Lambda x. Lambda h . (verb h) & (arg0 h x) ) ) ) : omega -> sAdv_type -> Vadv_type -> negev_qnp -> omega;
+
+    transit_vb = lambda verb. lambda advS. lambda advV. lambda subj. lambda obj. advS ( subj ( advV (Lambda x. (obj (Lambda y. Lambda w . (verb w) & (arg0 w y) & (arg1 w x) ) ) ) ) ) :  omega -> sAdv_type -> Vadv_type -> negev_qnp -> negev_qnp -> omega;
+
+    infinit_vb = lambda verb. lambda cont. cont (lambda subj. subj (Lambda x. Lambda f. (Exev y. verb y & (arg0 y x) & (th_claual f y) ) ) )  : omega ->  (( negev_qnp -> omega ) -> omega) -> omega ;
+
+
+    infinit_vb2 = lambda verb. lambda advS. lambda advV. lambda cont.  cont (lambda subj. advS (subj (advV (Lambda x. Lambda f. (Exev y. verb y & (arg0 y x) & (th_claual f y) ) ) ) ) ): omega -> sAdv_type -> Vadv_type -> ((negev_qnp -> omega) -> omega) ->  omega;
+
+
+    infinit_vb3 = lambda verb. lambda advS. lambda advV. lambda cont.  cont (lambda subj. advS (subj (advV (Lambda x. Lambda f. (Allev y. verb y & (arg0 y x) > (th_claual y f) ) ) ) ) ): omega -> sAdv_type -> Vadv_type -> ((negev_qnp -> omega) -> omega) ->  omega;
+
+     
+
+    raisingVPverb = lambda verb. lambda adjS. lambda adjV. lambda subj. lambda Pred.  adjS (  subj ( adjV (  Lambda x. Lambda h. (verb h) & (arg0 h x) & (Pred (lambda Q. Q x) h) ) ) ): omega -> sAdv_type -> Vadv_type -> negev_qnp -> (negev_qnp -> omega) ->  omega; 
+
+
+    vp_advberb = lambda vadverb. lambda m. lambda V. m (Lambda x. Lambda h. (V x h) & (vadverb h) ) : omega -> Vadv_type -> Vadv_type;
+
+    s_advberb = lambda sadverb. lambda m. lambda V. m (Lambda h. (V h) & (sadverb h) ) : omega -> sAdv_type -> sAdv_type;
+     
+
+    really_e, certain_e: omega;
+
+    love_e : omega;
+
+    want_e : omega;
+
+    claim_e : omega;
+
+    smile_e : omega;
+
+    seem_e : omega;
+
+
+end
+
+
+
+signature trees =
+    tree:type;
+    (* The ranked alphabet for tree terms *)
+    (* First symbols of rank one *)
+    N1,NP1,V1,Adv1,VP1,Adj1,AP1,S1,COMP1,Det1,Prep1,WH1,PRO1: tree -> tree;
+    (* Then symb ols of rank two *)       
+    N2,NP2,PP2,VP2,Adj2,S2:tree -> tree -> tree;
+    (* Symbols of rank 3, 4, and 5 *)
+    S3: tree -> tree -> tree -> tree;
+    S4: tree -> tree -> tree -> tree -> tree;
+    S5: tree -> tree -> tree -> tree -> tree -> tree;
+
+    Conj1: tree -> tree;
+    
+    (* The identity function on trees *)
+    I=lambda x.x:tree -> tree;
+
+    (* Symbols of rank 0 (constants) *)
+    Adam, Eva,
+    smiles,
+    barks,
+    loves,
+    ate,
+    to,
+    love,
+    smile,
+    seems,
+    claims, think,
+    does,
+    matters,
+    that,
+    certainly,usually,
+    hence,
+    a,some,every,
+    everyone,someone,
+    boy,cat,man,woman,
+    big,smart,really,
+    wants,sleep, itisnotthecasethat, doesnot, not,
+    epsilon:tree;
+
+    kicked,the,bucket:tree;
+
+    in_order,arrive,on_time,left,early:tree;
+
+    (* A few constructor to associate (functions to) trees with anchors, i.e., constants *)
+    transitive_verb =
+    lambda v. lambda S vadj sbj obj . S(S2 sbj (vadj (VP2 (V1 v) obj))):
+        tree ->
+        (tree -> tree) ->
+            (tree -> tree) ->
+            tree ->
+                tree ->
+                tree ;
+
+    obj_top_transitive_infinitive_verb =
+    lambda v. lambda S vadj obj sbj.S2 obj (S (S2 sbj (vadj (VP2 (V1 to) (VP1 (V1 v)))))):
+        tree ->
+        (tree -> tree) ->
+            (tree -> tree) ->
+            tree ->
+                tree ->
+                tree ;
+
+    obj_int_transitive_infinitive_verb =
+    lambda v. lambda S vadj w sbj . S2 w (S (S2 sbj (vadj (VP2 (V1 to) (VP1 (V1 v)))))):
+        tree ->
+        (tree -> tree) ->
+            (tree -> tree) ->
+            tree ->
+                tree ->
+                tree ;
+    
+    intransitive_verb =
+    lambda v. lambda S vadj s.S(S2 s (vadj (VP1 (V1 v)))):
+        tree ->
+        (tree -> tree) ->
+            (tree -> tree) ->
+            tree ->
+                tree ;
+    
+    vp_adv = lambda vam. lambda A x. A (VP2 (Adv1 vam) x) :
+    tree ->
+        (tree -> tree) ->
+        tree ->
+            tree ;
+    
+    vp_adv_right = lambda vam. lambda A x. A (VP2 x (Adv1 vam)) :
+    tree ->
+        (tree -> tree) ->
+        tree ->
+            tree ;
+    
+    s_adv_init = lambda vam. lambda S x. S (S2 (Adv1 vam) x) :
+    tree ->
+        (tree -> tree) ->
+        tree ->
+            tree ;
+    
+    proper_noun = lambda n. NP1 n: tree -> tree;
+    
+    noun = lambda n. lambda dtrmner. dtrmner (N1 n) : tree -> (tree -> tree) -> tree;
+
+    det = lambda dtrmner. lambda x. NP2 (Det1 dtrmner) x : tree -> tree -> tree ;
+    
+
+    g_certainly = vp_adv certainly :
+    (tree -> tree) ->
+        tree ->
+        tree ;
+
+    g_usually = vp_adv usually :
+    (tree -> tree) ->
+        tree ->
+        tree ;
+
+
+    g_matters = lambda vadj sbj. S2 sbj (vadj (VP1 (V1 matters))) : (tree -> tree) -> tree -> tree;
+
+    raising_verb = lambda pred. lambda adv_vp vp. adv_vp (VP2 (V1 pred) vp) :
+    tree ->
+        (tree -> tree) -> tree -> tree;
+    
+    prop_attitude = lambda v. lambda S vadj sbj clcompl.S (S2 sbj (vadj (VP2 (V1 v) clcompl))) :
+    tree ->
+        (tree -> tree) ->
+        (tree -> tree) ->
+            tree ->
+            (tree -> tree) ;
+
+    prop_attitude_int = lambda v. lambda S vadj sbj clcompl. S2 (V1 does) (S (S2 sbj (vadj (VP2 (V1 v) clcompl)))):
+    tree ->
+        (tree -> tree) ->
+        (tree -> tree) ->
+            tree ->
+            (tree -> tree) ;
+
+    determiner = lambda dtrmner. lambda n. NP2 (Det1 dtrmner) n: tree -> tree -> tree ;
+    
+    adj = lambda adj. lambda m n. m(N2 (Adj1 adj) n) : tree -> (tree -> tree) -> tree -> tree;    
+
+    control_verb = lambda pred. lambda adv_s adv_vp subj cmpl. adv_s (S2 subj (adv_vp (VP2 (V1 pred) (cmpl (PRO1 epsilon))))) :
+    tree ->
+        (tree -> tree) -> (tree -> tree) -> tree -> (tree -> tree) -> tree;
+    
+    infinitive_itv_controlled = lambda pred. lambda control. control (lambda subj. S2 (NP1 subj) (VP2 (V1 to) (VP1 pred))) :
+        tree -> ((tree -> tree) -> tree) -> tree;
+
+    infinitive_itv_controlled2 = lambda pred. lambda adv_s. lambda adv_v. lambda control. control (lambda subj. adv_s (S2 (NP1 subj) (VP2 (V1 to) (adv_v (VP1 pred))))) :
+        tree -> (tree -> tree) -> (tree -> tree) -> ((tree -> tree) -> tree) ->  tree;
+
+
+
+    conj_sub_initial = lambda conj. lambda sub matrix s .S2 (S2 (Conj1 conj) (sub (PRO1 epsilon))) (matrix s) :
+    tree -> (tree -> tree) -> (tree -> tree) -> tree -> tree;
+
+    
+    infinitive_itv = lambda pred. lambda vadj subj. S2 (NP1 subj) (vadj (VP2 (V1 to) (VP1 pred))) :
+        tree -> (tree -> tree) -> tree -> tree;
+
+    intransitive_hidden_vp_verb =
+    lambda v. lambda S hl vadj s.S(hl (lambda s'. S2 s' (vadj (VP1 (V1 v)))) s):
+        tree ->
+        (tree -> tree) ->
+            ((tree -> tree) -> (tree -> tree)) ->
+            (tree -> tree) ->
+                tree ->
+                tree ;
+    
+
+    
+    
+end
+
+signature derivations =
+    N,NP,VP,S:type;
+
+    c_Adam,c_Eva : NP;
+
+
+    c_smiles : (S -> S) -> (VP -> VP) -> NP -> S;
+
+    c_loves, c_ate : (S -> S) -> (VP -> VP) -> NP -> NP -> S;
+
+    
+    c_claims : (S -> S) -> (VP -> VP) -> NP -> (S -> S);
+
+    c_really, c_usually : (VP -> VP) -> (VP -> VP);
+
+    c_hence, c_certainly : (S -> S) -> (S -> S);
+
+    I_vp: VP -> VP;
+    I_s : S -> S;
+
+    c_a, c_every : N -> NP;
+
+    c_man, c_woman, c_boy : (N -> NP) -> NP;
+
+
+    c_smart : (N -> NP) -> (N -> NP);
+
+    c_wants', c_claims', c_seems': (S -> S) -> (VP -> VP) -> NP -> (NP -> S) -> S;
+
+
+    c_to_smile : ((NP ->S) -> S) -> S;
+
+    c_to_smile2 : (S -> S) -> (VP -> VP) -> ((NP ->S) -> S) -> S;
+
+    c_itisnotthecase : S -> S;
+    c_doesnot : VP->VP;
+    c_not : VP->VP;
+
+
+end
+
+
+lexicon derived_trees(derivations):trees =
+
+    N,NP,VP,S := tree;
+    
+    c_Adam := proper_noun Adam;
+    c_Eva := proper_noun Eva;
+
+    c_smiles := intransitive_verb smiles;
+
+    c_loves := transitive_verb loves;
+    c_ate := transitive_verb ate;
+
+    c_to_smile := infinitive_itv_controlled smile;
+    c_to_smile2 := infinitive_itv_controlled2 smile;
+
+
+    
+    c_claims := prop_attitude claims;
+
+    c_really := vp_adv really;
+    c_usually := vp_adv usually;
+
+    c_hence := s_adv_init hence;
+
+    c_certainly := s_adv_init certainly;
+
+
+    I_vp,I_s := I;
+
+
+    c_a := determiner a;
+    c_every := determiner every;
+
+    c_boy := noun boy;
+    c_man := noun man;
+    c_woman := noun woman;
+
+    c_smart := adj smart;
+
+    c_wants' := control_verb wants;
+    c_claims' := control_verb claims;
+    c_seems' := control_verb seems;
+
+
+
+    c_itisnotthecase := s_adv_init itisnotthecasethat (lambda x.x);
+    c_doesnot := vp_adv doesnot (lambda x.x);
+    c_not := vp_adv not (lambda x.x);
+
+    
+end
+
+
+lexicon TAG_derivations(TAG_E):derivations =
+
+    N := N;
+    NP:= NP;
+    S:= S;
+    T:= S;
+    
+    Na := N -> NP;
+    VPa := VP -> VP;
+    Sa := S -> S;
+    Sa' := (NP -> S) -> S;
+
+    d_Adam := c_Adam;
+    d_Eva := c_Eva;
+
+
+    
+    
+    d_smiles := c_smiles;
+    
+    d_loves := c_loves;
+            
+    
+    d_really := c_really;
+    
+    I_vp:= I_vp;
+    I_s:= I_s;
+    
+    
+    d_a := c_a;
+    d_every := c_every;
+    d_everyBer := c_every;
+
+    d_boy := c_boy;
+    d_man := c_man;
+    d_woman := c_woman;
+    
+    d_smart := c_smart;
+
+    d_tosmile := c_to_smile;
+    d_tosmile2 := c_to_smile2;
+    d_tosmile3 := c_to_smile2;
+
+
+    
+
+    d_certainly := c_certainly;
+    d_itisnotthecase := c_itisnotthecase;
+    d_doesnot := c_doesnot;
+    d_doesnot' := lambda vpmod. lambda vp. c_doesnot (vpmod vp);
+    d_not := c_not;
+
+
+    Closure := lambda x. x;
+
+
+    d_claims_nif := c_claims; 
+    d_claims_inf := c_claims';
+    d_seems_inf := c_seems';
+    d_wants_inf := c_wants';
+
+
+end
+
+
+lexicon LeX_ENTAGtoNS(TAG_EN): negevhol=
+
+    N := (e =>t);
+
+    NP := negev_qnp;
+
+    Na := (e =>t) -> negev_qnp;
+
+    Sa := omega -> omega;
+
+    VPa := (e=>omega) -> (e=>omega);
+
+    S := omega;
+
+    T := t;
+
+    Sa' := ( ( (e => omega) -> omega) -> omega ) -> omega;
+
+    VPaneg :=  omega -> omega;
+
+
+    B_doesnot, B_not := lambda V. Lambda x. Lambda h. (h @ (NegEv (V x)));
+
+
+    B_Adam := lambda P. P adam;
+
+    B_Eva := lambda P. P eva;
+
+
+    B_a := lambda P. lambda Q. Lambda h. Ex x. (P x) & (Q x h);
+
+    B_every := lambda P. lambda Q. Lambda h. All x. (P x) > (Q x h);
+
+
+    B_everyBer := lambda P. lambda Q. Lambda h. All x. (P x) > (Exev z. (z % h) & (Q x z));
+
+    B_boy := negev_noun boy;
+
+    B_woman := negev_noun woman;
+
+    B_man := negev_noun man;
+
+
+    B_doesnotNeg, B_itisnotthecase := lambda S. Lambda h. (h @ (NegEv S));
+
+
+    I_vp := lambda x.x;
+
+    I_s := lambda x.x;
+
+    I_VPaneg := lambda x.x;
+
+
+    Closure := lambda S. Exev e. (S e) & (Actual e);
+
+
+    B_smart :=  lambda D. lambda n. lambda q. Lambda f. D (Lambda x. (n x) & (smart x) ) q f;
+
+    B_tosmile := infinit_vb smile_e;
+    B_tosmile2 := infinit_vb2 smile_e;
+    B_tosmile3 := infinit_vb3 smile_e;
+
+
+
+    B_really := vp_advberb really_e;
+
+    B_certainly := s_advberb certain_e;
+
+
+    B_smiles_NEG :=  lambda advS. lambda adNEG. lambda advV. lambda subj. advS (adNEG(  subj ( advV (Lambda x. Lambda h . (smile_e h) & (arg0 h x) ) ) ) );
+
+
+    B_claims_inf_NEG :=  lambda adjS. lambda adNEG. lambda adjV. lambda subj. lambda Pred.  adjS ( adNEG ( subj ( adjV (  Lambda x. Lambda h. (claim_e h) & (arg0 h x) & (Pred (lambda Q. Q x) h) ) ) ) );
+
+    B_claims_nif_NEG :=  lambda adjS. lambda adNEG. lambda adjV. lambda subj. lambda Pred.  adjS ( adNEG (  subj ( adjV (  Lambda x. Lambda h. Exev y. (claim_e h) & (arg0 h x) & (Pred y) & (th_claual h y) ) ) ) );
+
+    B_wants_inf_NEG  := lambda adjS. lambda adNEG. lambda adjV. lambda subj. lambda Pred.  adjS ( adNEG (  subj ( adjV (  Lambda x. Lambda h. (want_e h) & (arg0 h x) & (Pred (lambda Q. Q x) h) ) ) ) );
+
+
+    B_seems_inf_NEG  := lambda adjS. lambda adNEG. lambda adjV. lambda subj. lambda Pred.  adjS ( adNEG (  subj ( adjV (  Lambda x. Lambda h. (seem_e h) & (Pred (lambda Q. Q x) h) ) ) ) );
+
+
+    B_loves_NEG := lambda advS. lambda adNEG. lambda advV. lambda subj. lambda obj. advS ( adNEG ( subj ( advV (Lambda x. (obj (Lambda y. Lambda w. (love_e w) & (arg0 w y) & (arg1 w x) ) ) ) ) ) );
+
+
+
+end
+
+
+lexicon LeX_eTAGtoNS(TAG_E): negevhol=
+
+    N := (e =>t);
+
+    NP := negev_qnp;
+
+    Na := (e =>t) -> negev_qnp;
+
+    Sa := omega -> omega;
+
+    VPa := (e=>omega) -> (e=>omega);
+
+    S := omega;
+
+    T := t;
+
+    Sa' := ( ( (e => omega) -> omega) -> omega ) -> omega;
+
+
+    d_doesnot, d_not := lambda V. Lambda x. Lambda h. (h @ (NegEv (V x)));
+
+
+    d_Adam := lambda P. P adam;
+
+    d_Eva := lambda P. P eva;
+
+
+    d_a := lambda P. lambda Q. Lambda h. Ex x. (P x) & (Q x h);
+
+    d_every := lambda P. lambda Q. Lambda h. All x. (P x) > (Q x h);
+
+
+    d_everyBer := lambda P. lambda Q. Lambda h. All x. (P x) > (Exev z. (z % h) & (Q x z));
+
+    d_boy := negev_noun boy;
+
+    d_woman := negev_noun woman;
+
+    d_man := negev_noun man;
+
+    d_smiles := intransit_vb smile_e;
+
+
+
+    d_itisnotthecase := lambda S. Lambda h. (h @ (NegEv S));
+
+
+    I_vp := lambda x.x;
+
+    I_s := lambda x.x;
+
+
+    Closure := lambda S. Exev e. (S e) & (Actual e);
+
+
+    d_smart :=  lambda D. lambda n. lambda q. Lambda f. D (Lambda x. (n x) & (smart x) ) q f;
+
+    d_loves := transit_vb love_e;
+
+    d_tosmile := infinit_vb smile_e;
+    d_tosmile2 := infinit_vb2 smile_e;
+    d_tosmile3 := infinit_vb3 smile_e;
+
+
+
+    d_really := vp_advberb really_e;
+
+    d_certainly := s_advberb certain_e;
+
+
+
+    d_claims_inf := raisingVPverb claim_e;
+    d_wants_inf := raisingVPverb want_e;
+
+
+    d_claims_nif :=  lambda adjS. lambda adjV. lambda subj. lambda Pred.  adjS (  subj ( adjV (  Lambda x. Lambda h. Exev y. (claim_e h) & (arg0 h x) & (Pred y) & (th_claual h y) ) ) );
+
+    d_seems_inf := lambda adjS. lambda adjV. lambda subj. lambda Pred.  adjS ( subj ( adjV (  Lambda x. Lambda h. (seem_e h) & (Pred (lambda Q. Q x) h) ) ) );
+
+    d_doesnot' := lambda m. lambda V. Lambda x. Lambda h. (h @ NegEv ((m V) x));
+
+
+end
+
+lexicon TAG_EN_to_derivations=  TAG_derivations  << TAG_EN_to_E
+
+lexicon TAGEN_to_derived =  derived_trees  << TAG_EN_to_derivations
+
+
+lexicon TAGE_to_derived = derived_trees << TAG_derivations
